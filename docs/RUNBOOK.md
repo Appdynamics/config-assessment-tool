@@ -236,7 +236,23 @@ Requires Docker. Run from the cloned or extracted source directory:
 
 ### Run from source
 
-Requires Python 3.12 and Pipenv. Run from the cloned or extracted source directory:
+On Windows, install `uv` or Python 3.12 with the Windows Python launcher, then
+run from Command Prompt in the cloned or extracted source directory:
+
+```cmd
+build-and-run-cat.cmd
+build-and-run-cat.cmd -j DefaultJob
+build-and-run-cat.cmd --help
+```
+
+The script creates a local `.venv`, installs Pipenv and the locked dependencies,
+and launches the UI at `http://127.0.0.1:8501` by default. It requires access
+to the configured Python package source. To use it with an older source release
+that does not contain the script, copy `build-and-run-cat.cmd` into that
+release's source root first.
+
+On macOS/Linux, install Python 3.12 and Pipenv, then run from the cloned or
+extracted source directory:
 
 ```bash
 pipenv install
