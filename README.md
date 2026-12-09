@@ -24,9 +24,26 @@ Config Assessment Tool helps evaluate AppDynamics instrumentation and configurat
 2. Choose how you want to run CAT:
    - [Platform executable bundle (easiest way to run)](#platform-executable-easiest-way-to-run)
    - [Docker](#docker)
+   - [Windows from source (without the CAT executable)](#windows-from-source)
    - Other ways to run CAT: [`docs/RUNBOOK.md#other-ways-to-run`](docs/RUNBOOK.md#other-ways-to-run)
 3. Run the tool and review generated files in `output/`. This directory generates once you run the tool.
 4. If you hit issues, use [`docs/RUNBOOK.md`](docs/RUNBOOK.md) and [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
+
+### Windows from source
+
+1. Download and extract the source archive from [GitHub releases](https://github.com/appdynamics/config-assessment-tool/releases/latest), or clone the repository.
+2. Install `uv` or Python 3.12 with the Windows Python launcher.
+3. Open Command Prompt in the source directory and run:
+
+```cmd
+build-and-run-cat.cmd                  # Start the web UI
+build-and-run-cat.cmd -j DefaultJob    # Run a configured job headlessly
+build-and-run-cat.cmd --help           # Show CLI options
+```
+
+The script installs the locked dependencies and starts the UI at `http://127.0.0.1:8501` by default. Configure `input/jobs/DefaultJob.json` before a headless run. The `.cmd` launcher is included in source releases starting with 1.8.5.
+
+Full details: [`docs/RUNBOOK.md#run-from-source`](docs/RUNBOOK.md#run-from-source)
 
 ### Platform executable (easiest way to run)
 
