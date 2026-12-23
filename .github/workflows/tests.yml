@@ -16,9 +16,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - name: Install Python 3
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Install pipenv
@@ -57,14 +57,14 @@ jobs:
           fi
           curl "https://img.shields.io/badge/coverage-$total%25-$COLOR" > ../coverage.svg
           ls -la
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         with:
           ref: 'github-workflow'
       - name: Move coverage.svg to working directory
         run: |
           mv ../coverage.svg .
       - name: Commit Coverage Badge
-        uses: EndBug/add-and-commit@v7
+        uses: EndBug/add-and-commit@8c12ff729a98cfbcd3fe38b49f55eceb98a5ec02 # v7.5.0
         with:
           add: 'coverage.svg'
           author_name: commitbot
