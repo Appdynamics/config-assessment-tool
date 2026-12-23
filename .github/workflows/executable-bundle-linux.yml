@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install dependencies and Build Bundle (Linux)
         id: get_bundle_name
@@ -71,7 +71,7 @@ jobs:
           gh release create "$VERSION" "${{ env.BUNDLE_NAME }}" --generate-notes --title "$VERSION" $PRERELEASE_FLAG || gh release upload "$VERSION" "${{ env.BUNDLE_NAME }}" --clobber
 
       - name: Keep workflow artifact within the current workflow namespace (Linux)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ env.BUNDLE_NAME }} # Use the exact bundle name for the artifact
           path: ./${{ env.BUNDLE_NAME }} # Specify the full path to the bundle
